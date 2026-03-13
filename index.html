@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk Together</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Chat Online by Xuân Đạt</h1>
+
+    <ul id="messages"></ul>
+
+    <form id="chat-form">
+        <input type="text" id="chat-mes">
+        <button id="send-chat">Gửi</button>
+    </form>
+</body>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io()
+
+    const name = prompt('Nhập tên của bạn');
+    const chatForm = document.querySelector('#chat-form');
+    const chatMes = document.querySelector('#chat-mes');
+
+    chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const message = chatMes.value
+        socket.emit('on-chat',{
+            name: name,
+            message: message
+        });
+        chatMes.value = ''
+    })
+
+    const messages = document.querySelector('#messages');
+    socket.on('user-chat', (message)=>{
+        const chatItem = document.createElement('li');
+        chatItem.textContent = `${message.name}: ${message.message}`;
+
+        if(message.name === name){
+        chatItem.classList.add('me')
+    }else{
+        chatItem.classList.add('other')
+    }
+
+        messages.appendChild(chatItem);
+        
+        messages.scrollTop = messages.scrollHeight;
+    })
+</script>
+
+
+</html>

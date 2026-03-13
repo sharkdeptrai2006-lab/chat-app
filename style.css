@@ -1,0 +1,93 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:#fafafa;
+}
+
+/* Tiêu đề */
+h1{
+    text-align:center;
+    padding:20px;
+    font-size:24px;
+    color:white;
+    background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+}
+
+/* Khung tin nhắn */
+#messages{
+    flex:1;
+    list-style:none;
+    padding:20px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+/* Tin nhắn chung */
+#messages li{
+    padding:10px 15px;
+    border-radius:18px;
+    width:fit-content;
+    max-width:60%;
+    font-size:14px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Tin nhắn của mình */
+.me{
+    align-self:flex-end;
+    background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+    color:white;
+}
+
+/* Tin nhắn người khác */
+.other{
+    align-self:flex-start;
+    background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+    color:white;
+}
+
+/* Form chat */
+#chat-form{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+    gap:10px;
+    background:white;
+    border-top:1px solid #ddd;
+}
+
+/* Ô nhập */
+#chat-mes{
+    width:320px;
+    padding:10px 15px;
+    border-radius:25px;
+    border:1px solid #ccc;
+    outline:none;
+    font-size:14px;
+}
+
+/* Nút gửi */
+#send-chat{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#send-chat:hover{
+    opacity:0.9;
+}
